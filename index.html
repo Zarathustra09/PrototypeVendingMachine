@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vending Machine Wireframe</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .bg-primary { background: linear-gradient(135deg, #2d5f4f 0%, #3d8b72 100%); }
+        .bg-primary-light { background: linear-gradient(135deg, #6ba894 0%, #8dc5b3 100%); }
+        .border-primary { border-color: #3d8b72; }
+        .text-primary { color: #2d5f4f; }
+        .hover-primary:hover { border-color: #3d8b72; }
+
+        /* Tablet optimizations */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .tablet-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* Larger touch targets for tablet */
+        .touch-target {
+            min-height: 60px;
+        }
+
+        /* Smooth scrolling */
+        .smooth-scroll {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-green-50 to-emerald-50 h-screen overflow-hidden">
+<!-- Product Selection Page -->
+<div id="productPage" class="flex h-screen">
+    <!-- Left Sidebar - Categories -->
+    <div class="w-72 bg-white shadow-xl flex flex-col">
+        <!-- Logo Area -->
+        <div class="bg-white border-b-2 border-emerald-200 p-6">
+            <div class="bg-gradient-to-br from-emerald-100 to-green-200 rounded-2xl h-28 flex items-center justify-center border-2 border-emerald-300">
+                <span class="text-emerald-600 text-sm font-semibold">YOUR LOGO HERE</span>
+            </div>
+        </div>
+
+        <!-- Categories Header -->
+        <div class="bg-primary text-white px-6 py-4">
+            <h2 class="text-xl font-bold">Categories</h2>
+        </div>
+
+        <!-- Categories -->
+        <div class="flex-1 overflow-y-auto smooth-scroll py-2">
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-emerald-600 bg-emerald-50 touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🥤</span>
+                    <span class="font-bold text-lg text-slate-800">Beverages</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🍫</span>
+                    <span class="font-bold text-lg text-slate-800">Chocolates</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🍪</span>
+                    <span class="font-bold text-lg text-slate-800">Cookies</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🥔</span>
+                    <span class="font-bold text-lg text-slate-800">Chips</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🍬</span>
+                    <span class="font-bold text-lg text-slate-800">Candies</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🥜</span>
+                    <span class="font-bold text-lg text-slate-800">Nuts</span>
+                </div>
+            </button>
+            <button class="w-full px-6 py-5 text-left hover:bg-emerald-50 transition-colors border-l-4 border-transparent touch-target">
+                <div class="flex items-center gap-4">
+                    <span class="text-3xl">🍩</span>
+                    <span class="font-bold text-lg text-slate-800">Pastries</span>
+                </div>
+            </button>
+        </div>
+
+        <!-- Footer Info -->
+        <div class="p-5 border-t-2 border-slate-200 bg-slate-50">
+            <div class="flex items-center gap-3 mb-2">
+                <div class="w-3 h-3 bg-emerald-500 rounded-full animate-pulse"></div>
+                <span class="text-sm text-slate-700 font-semibold">System Ready</span>
+            </div>
+            <span class="text-sm text-slate-500">Session: 02:45</span>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col">
+        <!-- Header -->
+        <div class="bg-white shadow-lg">
+            <div class="bg-primary text-white px-10 py-8">
+                <h1 class="text-4xl font-bold mb-2">Beverages</h1>
+                <p class="text-emerald-100 text-lg">Select your favorite drink</p>
+            </div>
+        </div>
+
+        <!-- Scrollable Product Grid -->
+        <div class="flex-1 overflow-y-auto smooth-scroll bg-emerald-50 p-10">
+            <div class="max-w-7xl mx-auto grid tablet-grid grid-cols-3 gap-8 pb-10">
+                <!-- Product Items - Larger for tablet -->
+                <div onclick="selectProduct('Coca-Cola', '₱35.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🥤</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Coca-Cola</h3>
+                    <p class="text-sm text-slate-500 mb-4">330ml Can</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱35.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">15 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Sprite', '₱35.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🥤</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Sprite</h3>
+                    <p class="text-sm text-slate-500 mb-4">330ml Can</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱35.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">12 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Mountain Dew', '₱35.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🥤</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Mountain Dew</h3>
+                    <p class="text-sm text-slate-500 mb-4">330ml Can</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱35.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">10 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Iced Tea', '₱30.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🧃</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Iced Tea</h3>
+                    <p class="text-sm text-slate-500 mb-4">500ml Bottle</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱30.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">18 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Bottled Water', '₱20.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">💧</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Bottled Water</h3>
+                    <p class="text-sm text-slate-500 mb-4">500ml Purified</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱20.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">25 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Orange Juice', '₱40.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🧃</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Orange Juice</h3>
+                    <p class="text-sm text-slate-500 mb-4">250ml Fresh</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱40.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">8 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Energy Drink', '₱55.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">⚡</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Energy Drink</h3>
+                    <p class="text-sm text-slate-500 mb-4">250ml Can</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱55.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">6 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Coffee Can', '₱45.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">☕</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Coffee Can</h3>
+                    <p class="text-sm text-slate-500 mb-4">240ml Iced Coffee</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱45.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">9 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Lemon Soda', '₱32.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🍋</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Lemon Soda</h3>
+                    <p class="text-sm text-slate-500 mb-4">330ml Bottle</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱32.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">14 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Apple Juice', '₱38.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🍎</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Apple Juice</h3>
+                    <p class="text-sm text-slate-500 mb-4">250ml Fresh</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱38.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">11 left</span>
+                    </div>
+                </div>
+
+                <div class="bg-white border-3 border-green-200 rounded-2xl p-7 opacity-50 cursor-not-allowed">
+                    <div class="bg-gradient-to-br from-slate-100 to-slate-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl opacity-50">🥤</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Milk Tea</h3>
+                    <p class="text-sm text-slate-500 mb-4">500ml Bottle</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-slate-400">₱60.00</span>
+                        <span class="text-sm bg-red-100 text-red-700 px-3 py-1.5 rounded-full font-medium">Sold Out</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Sports Drink', '₱42.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🏃</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Sports Drink</h3>
+                    <p class="text-sm text-slate-500 mb-4">500ml Electrolyte</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱42.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">7 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Green Tea', '₱36.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🍵</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Green Tea</h3>
+                    <p class="text-sm text-slate-500 mb-4">500ml Unsweetened</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱36.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">13 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Coconut Water', '₱48.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🥥</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Coconut Water</h3>
+                    <p class="text-sm text-slate-500 mb-4">330ml Natural</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱48.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">5 left</span>
+                    </div>
+                </div>
+
+                <div onclick="selectProduct('Mango Juice', '₱42.00')" class="group bg-white border-3 border-green-200 rounded-2xl p-7 hover-primary hover:shadow-2xl cursor-pointer transition-all duration-200 active:scale-95">
+                    <div class="bg-gradient-to-br from-green-100 to-emerald-200 h-40 rounded-xl mb-4 flex items-center justify-center">
+                        <span class="text-6xl">🥭</span>
+                    </div>
+                    <h3 class="font-bold text-slate-800 mb-2 text-xl">Mango Juice</h3>
+                    <p class="text-sm text-slate-500 mb-4">250ml Tropical</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-2xl font-bold text-emerald-600">₱42.00</span>
+                        <span class="text-sm bg-emerald-100 text-emerald-700 px-3 py-1.5 rounded-full font-medium">10 left</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Payment Modal -->
+<div id="paymentModal" class="hidden fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-6 z-50">
+    <div class="bg-white rounded-3xl shadow-2xl max-w-3xl w-full max-h-screen overflow-y-auto smooth-scroll">
+        <!-- Modal Header -->
+        <div class="bg-primary text-white p-8 rounded-t-3xl">
+            <div class="flex justify-between items-center">
+                <div>
+                    <h2 class="text-3xl font-bold mb-2">Checkout</h2>
+                    <p class="text-emerald-100 text-lg">Complete your purchase</p>
+                </div>
+                <button onclick="closeModal()" class="text-white hover:text-emerald-200 text-5xl leading-none w-14 h-14 flex items-center justify-center rounded-full hover:bg-white hover:bg-opacity-20 transition-all">&times;</button>
+            </div>
+        </div>
+
+        <div class="p-8">
+            <!-- Order Summary -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-slate-800 mb-5">Your Order</h3>
+                <div class="bg-gradient-to-br from-emerald-50 to-green-100 rounded-2xl p-8 border-3 border-green-200">
+                    <div class="flex items-center gap-8">
+                        <div class="bg-gradient-to-br from-green-200 to-emerald-300 w-32 h-32 rounded-2xl flex items-center justify-center flex-shrink-0">
+                            <span class="text-6xl" id="modalProductEmoji">🥤</span>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="text-2xl font-bold text-slate-800 mb-2" id="modalProductName">Coca-Cola</h4>
+                            <p class="text-slate-600 mb-3 text-lg">330ml Can</p>
+                            <span class="text-base text-slate-500">Quantity: 1</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-4xl font-bold text-emerald-600" id="modalProductPrice">₱35.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold text-slate-800 mb-5">Payment Method</h3>
+                <div class="grid grid-cols-3 gap-5">
+                    <button class="group bg-white border-3 border-green-200 rounded-2xl p-8 hover-primary hover:shadow-2xl transition-all duration-200 touch-target active:scale-95">
+                        <div class="text-6xl mb-4">💳</div>
+                        <span class="text-xl font-bold text-slate-800 group-hover:text-emerald-700 block mb-2">Card</span>
+                        <p class="text-sm text-slate-500">Credit/Debit</p>
+                    </button>
+                    <button class="group bg-white border-3 border-green-200 rounded-2xl p-8 hover-primary hover:shadow-2xl transition-all duration-200 touch-target active:scale-95">
+                        <div class="text-6xl mb-4">💵</div>
+                        <span class="text-xl font-bold text-slate-800 group-hover:text-emerald-700 block mb-2">Cash</span>
+                        <p class="text-sm text-slate-500">Bills/Coins</p>
+                    </button>
+                    <button class="group bg-white border-3 border-green-200 rounded-2xl p-8 hover-primary hover:shadow-2xl transition-all duration-200 touch-target active:scale-95">
+                        <div class="text-6xl mb-4">📱</div>
+                        <span class="text-xl font-bold text-slate-800 group-hover:text-emerald-700 block mb-2">E-Wallet</span>
+                        <p class="text-sm text-slate-500">GCash/Maya</p>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Total -->
+            <div class="bg-gradient-to-br from-emerald-50 to-green-100 rounded-2xl p-8 border-3 border-emerald-300 mb-8">
+                <div class="flex justify-between items-center">
+                    <span class="text-2xl font-bold text-slate-800">Total Amount</span>
+                    <span class="text-5xl font-bold text-emerald-600" id="modalTotalPrice">₱35.00</span>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-5">
+                <button onclick="closeModal()" class="flex-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-6 rounded-2xl transition-all duration-200 text-xl touch-target active:scale-95">
+                    Cancel
+                </button>
+                <!-- changed: wire confirm button to handler -->
+                <button onclick="confirmPurchase()" class="flex-1 bg-primary-light text-white font-bold py-6 rounded-2xl shadow-xl transition-all duration-200 hover:shadow-2xl text-xl touch-target active:scale-95">
+                    Confirm Purchase
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let selectedProduct = {
+        name: '',
+        price: '',
+        emoji: '🥤'
+    };
+
+    function selectProduct(name, price) {
+        selectedProduct = {
+            name: name,
+            price: price,
+            emoji: '🥤'
+        };
+
+        document.getElementById('modalProductName').textContent = name;
+        document.getElementById('modalProductPrice').textContent = price;
+        document.getElementById('modalTotalPrice').textContent = price;
+        document.getElementById('modalProductEmoji').textContent = selectedProduct.emoji;
+
+        document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+        document.getElementById('paymentModal').classList.add('hidden');
+    }
+
+    // Close modal when clicking outside
+    document.getElementById('paymentModal').addEventListener('click', function(e) {
+        if (e.target === this) {
+            closeModal();
+        }
+    });
+
+    // Prevent scrolling on body when modal is open
+    const modal = document.getElementById('paymentModal');
+    // changed: use a simple emoji map, confirm handler, Escape key and simpler observer logic
+    const emojiMap = {
+        'Coca-Cola': '🥤',
+        'Sprite': '🥤',
+        'Mountain Dew': '🥤',
+        'Iced Tea': '🧃',
+        'Bottled Water': '💧',
+        'Orange Juice': '🧃',
+        'Energy Drink': '⚡',
+        'Coffee Can': '☕',
+        'Lemon Soda': '🍋',
+        'Apple Juice': '🍎',
+        'Milk Tea': '🥤',
+        'Sports Drink': '🏃',
+        'Green Tea': '🍵',
+        'Coconut Water': '🥥',
+        'Mango Juice': '🥭'
+    };
+
+    // override selectProduct to set emoji from map (keeps existing behavior if not found)
+    const _origSelectProduct = selectProduct;
+    function selectProduct(name, price) {
+        selectedProduct = {
+            name: name,
+            price: price,
+            emoji: emojiMap[name] || '🥤'
+        };
+
+        document.getElementById('modalProductName').textContent = name;
+        document.getElementById('modalProductPrice').textContent = price;
+        document.getElementById('modalTotalPrice').textContent = price;
+        document.getElementById('modalProductEmoji').textContent = selectedProduct.emoji;
+
+        modal.classList.remove('hidden');
+    }
+
+    function confirmPurchase() {
+        // simple confirmation flow: show a native alert (replace with custom UI as needed)
+        const name = selectedProduct.name || 'Item';
+        const price = selectedProduct.price || '';
+        // show a brief confirmation then close modal
+        try {
+            alert(`Purchase confirmed:\n${name} — ${price}`);
+        } catch (e) {
+            // fallback: do nothing
+        }
+        closeModal();
+    }
+
+    // allow closing modal with Escape key
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+            closeModal();
+        }
+    });
+
+    const observer = new MutationObserver(function() {
+        // check modal visibility directly
+        if (modal.classList.contains('hidden')) {
+            document.body.style.overflow = 'auto';
+        } else {
+            document.body.style.overflow = 'hidden';
+        }
+    });
+    observer.observe(modal, { attributes: true, attributeFilter: ['class'] });
+</script>
+
+</body>
+</html>
